@@ -6,10 +6,10 @@ import plotly.graph_objects as go
 import streamlit as st
 
 # ====== ISI IDENTITAS ======
-NAMA = "[Isi nama]"
-NIM = "[Isi NIM]"
-KELAS = "[Isi kelas]"
-LINK_UNDUH = "[Isi link tempat kamu mengunduh dataset, mis. halaman Kaggle]"
+NAMA = "ZAH ARYATI SALSABILA"
+NIM = "23090250014"
+KELAS = "3A / SAINS DATA"
+LINK_UNDUH = "https://www.openintro.org/"
 LINK_BTS = "https://www.transtats.bts.gov/ot_delay/ot_delaycause1.asp"
 # ===========================
 
@@ -25,14 +25,26 @@ PENYEBAB = {
 
 st.set_page_config(page_title="Dashboard Keterlambatan Penerbangan AS", layout="wide")
 
+# Deteksi tema aktif (terang/gelap) 
+try:
+    TEMA = st.context.theme.type
+except Exception:
+    TEMA = "light"
+if TEMA == "dark":
+    KPI_BG, KPI_LABEL, KPI_VALUE, HEAD = "#3A1218", "#F5E6E8", "#FF9AA8", "#FF9AA8"
+else:
+    KPI_BG, KPI_LABEL, KPI_VALUE, HEAD = "#F7EBED", "#2B2B2B", MAROON, MAROON
+
 st.markdown(
     f"""
     <style>
-    h1, h2, h3 {{ color: {MAROON}; }}
+    h2, h3 {{ color: {HEAD}; }}
     div[data-testid="stMetric"] {{
-        background: #F7EBED; border-left: 6px solid {MAROON};
+        background: {KPI_BG}; border-left: 6px solid {MAROON};
         padding: 12px 16px; border-radius: 6px;
     }}
+    div[data-testid="stMetric"] * {{ color: {KPI_LABEL} !important; }}
+    div[data-testid="stMetricValue"] * {{ color: {KPI_VALUE} !important; }}
     .banner {{
         background: {MAROON}; color: white; padding: 22px 28px;
         border-radius: 8px; margin-bottom: 8px;
@@ -74,7 +86,7 @@ tersedia adalah antartahun.
 
 **Sumber data asli:** Bureau of Transportation Statistics (BTS), Departemen Transportasi AS,
 [Airline On-Time Statistics and Delay Causes]({LINK_BTS}).
-**Sumber unduhan dataset:** {LINK_UNDUH}
+\n**Sumber unduhan dataset:** {LINK_UNDUH}
 """
     )
 
@@ -279,7 +291,7 @@ sangat bervariasi: JetBlue dan Newark berada di sisi terburuk, Hawaiian Airlines
    waktu pada volume tertinggi.
 3. Maskapai dan bandara tertentu konsisten berkinerja lebih buruk sehingga layak diprioritaskan untuk evaluasi.
 
-**Keterbatasan.** Data hanya mencakup bulan Desember dua tahun dan Desember 2020 dipengaruhi kondisi pandemi,
+**Keterbatasan.** Data hanya mencakup bulan Desember 2019 dan Desember 2020 dipengaruhi kondisi pandemi,
 sehingga hasil tidak bisa digeneralisasi ke seluruh tahun.
 """
 )
